@@ -8,7 +8,7 @@ const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const TEXT = {
-  ar: { title: 'Upsync | مواقع إلكترونية وأنظمة إدارة ولوحات تحكم', toggle: 'EN', toggleLabel: 'Switch to English' },
+  ar: { title: 'Upsync | مواقع إلكترونية وأنظمة إدارة وداشبورد', toggle: 'EN', toggleLabel: 'Switch to English' },
   en: { title: 'Upsync | Websites, management systems and dashboards', toggle: 'ع', toggleLabel: 'التحويل للعربي' },
 };
 
