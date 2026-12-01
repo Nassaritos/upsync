@@ -1,30 +1,39 @@
 // Upsync website
-// 1) Put the company WhatsApp number here: country code + number, digits only.
-//    Example for an Egyptian mobile 010 1234 5678 → '201012345678'
-const WHATSAPP_NUMBER = '';
+// 1) Put the Facebook page username here (the part after facebook.com/).
+//    Example: for facebook.com/upsync.eg → 'upsync.eg'
+//    Every "Message us" button then opens Messenger with the page: https://m.me/<username>
+const FACEBOOK_PAGE = 'upsync.eg';
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const TEXT = {
-  ar: {
-    title: 'Upsync | مواقع إلكترونية وأنظمة إدارة ولوحات تحكم',
-    toggle: 'EN',
-    toggleLabel: 'Switch to English',
-    waDefault: 'أهلًا، عايز أعرف تفاصيل أكتر عن خدماتكم.',
-    waForm: (d) => `أهلًا، أنا ${d.name}.\nالنشاط: ${d.business || '-'}\nمحتاج: ${d.service}\n${d.message ? 'تفاصيل: ' + d.message : ''}`.trim(),
-  },
-  en: {
-    title: 'Upsync | Websites, management systems and dashboards',
-    toggle: 'ع',
-    toggleLabel: 'التحويل للعربي',
-    waDefault: 'Hi, I would like to know more about your services.',
-    waForm: (d) => `Hi, I'm ${d.name}.\nBusiness: ${d.business || '-'}\nI need: ${d.service}\n${d.message ? 'Details: ' + d.message : ''}`.trim(),
-  },
+  ar: { title: 'Upsync | مواقع إلكترونية وأنظمة إدارة ولوحات تحكم', toggle: 'EN', toggleLabel: 'Switch to English' },
+  en: { title: 'Upsync | Websites, management systems and dashboards', toggle: 'ع', toggleLabel: 'التحويل للعربي' },
 };
 
 const lang = () => (root.lang === 'en' ? 'en' : 'ar');
-const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+const messengerLink = () => `https://m.me/${FACEBOOK_PAGE}`;
+
+/* ---------- message buttons ---------- */
+function updateMessageLinks() {
+  if (!FACEBOOK_PAGE) return; // until the page is set, buttons scroll to the contact section
+  document.querySelectorAll('.js-msg').forEach((a) => {
+    a.href = messengerLink();
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+}
+updateMessageLinks();
+
+// the big button in the contact section explains itself when the page link is still missing
+const contactBtn = document.querySelector('.contact-card .js-msg');
+if (contactBtn && !FACEBOOK_PAGE) {
+  contactBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('noPage').hidden = false;
+  });
+}
 
 /* ---------- language ---------- */
 function setLang(next) {
@@ -35,19 +44,7 @@ function setLang(next) {
   const toggle = document.getElementById('langToggle');
   toggle.textContent = t.toggle;
   toggle.setAttribute('aria-label', t.toggleLabel);
-  document.querySelectorAll('[data-ph-ar]').forEach((el) => { el.placeholder = el.dataset[next === 'ar' ? 'phAr' : 'phEn']; });
-  document.querySelectorAll('option[data-ar]').forEach((el) => { el.textContent = el.dataset[next]; });
-  updateWaLinks();
   try { localStorage.setItem('upsync-lang', next); } catch (e) { /* storage blocked: fine */ }
-}
-
-function updateWaLinks() {
-  if (!WHATSAPP_NUMBER) return; // until a number is set, buttons scroll to the contact form
-  document.querySelectorAll('.js-wa').forEach((a) => {
-    a.href = waLink(TEXT[lang()].waDefault);
-    a.target = '_blank';
-    a.rel = 'noopener';
-  });
 }
 
 (function initLang() {
@@ -120,26 +117,5 @@ if (ba && baRange) {
   baRange.addEventListener('input', setPos);
   setPos();
 }
-
-/* ---------- contact form → WhatsApp message ---------- */
-document.getElementById('waForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const form = e.currentTarget;
-  const error = document.getElementById('formError');
-  const noNumber = document.getElementById('formNoNumber');
-  const name = form.name.value.trim();
-  if (!name) { error.hidden = false; noNumber.hidden = true; form.name.focus(); return; }
-  error.hidden = true;
-  noNumber.hidden = Boolean(WHATSAPP_NUMBER);
-  if (!WHATSAPP_NUMBER) return;
-  const select = form.service;
-  const data = {
-    name,
-    business: form.business.value.trim(),
-    service: select.options[select.selectedIndex].textContent,
-    message: form.message.value.trim(),
-  };
-  window.open(waLink(TEXT[lang()].waForm(data)), '_blank', 'noopener');
-});
 
 document.getElementById('year').textContent = new Date().getFullYear();

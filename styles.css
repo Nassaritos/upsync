@@ -275,12 +275,12 @@ html[dir="rtl"] .ba-after { clip-path: inset(0 var(--pos) 0 0); }
 .contact-list dt { font-weight: 700; }
 .contact-list dd { margin: 0; color: var(--slate-600); }
 html[dir="rtl"] .contact-list dd[dir="ltr"] { text-align: right; }
-.contact-form { background: var(--cloud); border-radius: var(--radius-lg); padding: 32px; display: grid; gap: 18px; }
-.field { display: grid; gap: 8px; }
-.field label { font-weight: 600; font-size: 15px; }
-.field input, .field select, .field textarea { width: 100%; font: 400 16px/1.5 var(--font-text); color: var(--ink); background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 16px; min-height: 52px; }
-.field textarea { resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--cobalt); box-shadow: 0 0 0 4px rgba(51,70,255,.15); }
+.contact-card { background: var(--cloud); border-radius: var(--radius-lg); padding: 32px; display: grid; gap: 22px; }
+.contact-card h3 { font-weight: 700; font-size: 1.15rem; }
+.msg-tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: tip; }
+.msg-tips li { counter-increment: tip; display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: center; padding: 14px 16px; background: var(--white); border-radius: 16px; font-weight: 600; }
+.msg-tips li::before { content: counter(tip); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--volt); color: var(--ink); font: 800 16px var(--font-display-en); }
+.msg-tips small { font-weight: 400; font-size: 14px; color: var(--slate-500); }
 .form-error { color: #C0362C; font-weight: 600; font-size: 15px; }
 
 /* ---- footer ---- */
@@ -297,7 +297,7 @@ html[dir="rtl"] .contact-list dd[dir="ltr"] { text-align: right; }
 .fg-l { fill: var(--ink-700); }
 .fg-r { fill: var(--cobalt); }
 
-/* floating WhatsApp */
+/* floating "message us" button */
 .wa-float { position: fixed; inset-inline-start: max(20px, env(safe-area-inset-left, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 60; width: 60px; height: 60px; border-radius: 50%; background: var(--volt); color: var(--ink); display: grid; place-items: center; box-shadow: 0 4px 0 var(--ink), 0 12px 28px rgba(14,16,32,.25); transition: transform .15s; }
 .wa-float:hover { transform: translateY(-2px); }
 
@@ -333,7 +333,7 @@ html[dir="rtl"] .contact-list dd[dir="ltr"] { text-align: right; }
   .stairs li:nth-child(3) { margin-inline-start: 12%; }
   .stairs li:nth-child(4) { margin-inline-start: 18%; }
   .values { grid-template-columns: minmax(0, 1fr); }
-  .contact-form { padding: 24px 20px; }
+  .contact-card { padding: 24px 20px; }
   .ba { aspect-ratio: 3 / 4; }
   .note { inset-inline-start: 56px; top: 54px; }
   .ba-before { background:
