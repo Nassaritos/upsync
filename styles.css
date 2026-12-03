@@ -74,7 +74,7 @@ html[lang="en"] .eyebrow { font-family: var(--font-text-en); text-transform: upp
 .btn-volt:active { box-shadow: 0 2px 0 var(--ink); }
 .btn-ghost { background: transparent; color: var(--white); box-shadow: inset 0 0 0 2px rgba(255,255,255,.45); }
 .btn-ghost:hover { box-shadow: inset 0 0 0 2px var(--white); }
-.btn-sm { min-height: 44px; padding: 8px 20px; font-size: 15px; }
+.btn-sm { white-space: nowrap; min-height: 44px; padding: 8px 20px; font-size: 15px; }
 .btn-block { width: 100%; }
 
 /* ---- header ---- */
@@ -83,7 +83,7 @@ html[lang="en"] .eyebrow { font-family: var(--font-text-en); text-transform: upp
 .header-row { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand img { height: 33px; width: auto; }
 .nav { display: flex; gap: 4px; }
-.nav a { text-decoration: none; font-weight: 500; font-size: 16px; padding: 8px 14px; border-radius: 999px; color: var(--slate-600); }
+.nav a { white-space: nowrap; text-decoration: none; font-weight: 500; font-size: 16px; padding: 8px 14px; border-radius: 999px; color: var(--slate-600); }
 .nav a:hover { color: var(--ink); background: var(--cloud); }
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .lang-toggle { min-width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font: 600 14px var(--font-text-en); color: var(--ink); cursor: pointer; }
@@ -187,6 +187,28 @@ html[dir="ltr"] .svc-tab:hover { transform: translateX(4px); }
 .clients-label { font-weight: 700; color: var(--slate-500); }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .chips li { padding: 8px 18px; border-radius: 999px; background: var(--cloud); font-weight: 500; font-size: 16px; }
+
+/* ---- Upsync Menu ---- */
+.menu-sec { background: var(--lilac); padding-block: 0; overflow: hidden; }
+.menu-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
+.menu-copy { padding-block: 96px; }
+.menu-sec .eyebrow { color: var(--ink); }
+html[lang="en"] .menu-sec .eyebrow { text-transform: none; letter-spacing: 0; font-size: 15px; }
+.menu-lede { margin-block: 18px 24px; font-size: 18px; max-width: 32em; }
+.menu-points { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 10px; font-weight: 600; }
+.menu-points li { display: flex; gap: 12px; align-items: baseline; }
+.menu-points li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--cobalt); transform: translateY(-1px); }
+.menu-offer { display: flex; align-items: center; gap: 14px; margin-block-end: 30px; padding: 14px 18px; border-radius: 18px; background: var(--ink); color: var(--white); font-size: 16px; line-height: 1.6; max-width: 34em; }
+.menu-offer[hidden] { display: none; }
+.menu-offer b { flex: none; padding: 5px 13px; border-radius: 999px; background: var(--volt); color: var(--ink); font-size: 14px; }
+.btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--white); }
+.menu-phones { align-self: stretch; position: relative; min-height: 620px; direction: ltr; }
+.menu-phones img { position: absolute; width: 38%; height: auto; border: 7px solid var(--ink); border-radius: 36px; background: var(--ink); box-shadow: 0 30px 50px rgba(14,16,32,.28); transition: transform .4s cubic-bezier(.2, .9, .2, 1); }
+.menu-phones img:nth-child(1) { left: 0; top: 250px; }
+.menu-phones img:nth-child(2) { left: 31%; top: 160px; }
+.menu-phones img:nth-child(3) { left: 62%; top: 70px; }
+.menu-phones:hover img { transform: translateY(-14px); }
 
 /* ---- before / after ---- */
 .ba { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: var(--radius-lg); overflow: hidden; background: var(--white); box-shadow: 0 0 0 1px var(--line), 0 30px 60px rgba(14,16,32,.12); user-select: none; -webkit-user-select: none; touch-action: pan-y; }
@@ -302,12 +324,23 @@ html[dir="rtl"] .contact-list dd[dir="ltr"] { text-align: right; }
 .wa-float:hover { transform: translateY(-2px); }
 
 /* ---- responsive ---- */
+@media (max-width: 1180px) {
+  .header-row { gap: 12px; }
+  .nav { gap: 0; }
+  .nav a { font-size: 15px; padding-inline: 9px; }
+}
 @media (max-width: 1020px) {
   .nav { position: absolute; top: var(--header-h); inset-inline: 0; flex-direction: column; gap: 0; padding: 8px 20px 20px; background: var(--white); border-block-end: 1px solid var(--line); box-shadow: 0 20px 30px rgba(14,16,32,.08); }
   .nav:not(.open) { display: none; }
   .nav a { padding: 14px 8px; border-radius: 10px; font-size: 17px; }
   .menu-toggle { display: inline-flex; }
-  .hero-grid, .about, .faq-wrap, .contact, .svc { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .about, .faq-wrap, .contact, .svc, .menu-grid { grid-template-columns: minmax(0, 1fr); }
+  .menu-grid { gap: 0; }
+  .menu-copy { padding-block: 72px 24px; }
+  .menu-phones { min-height: 0; aspect-ratio: 1 / .86; max-width: 640px; width: 100%; margin-inline: auto; }
+  .menu-phones img:nth-child(1) { top: 28%; }
+  .menu-phones img:nth-child(2) { top: 16%; }
+  .menu-phones img:nth-child(3) { top: 4%; }
   .halves { width: min(100%, 420px); }
   .svc-panel { grid-template-columns: minmax(0, 1fr); }
   .stairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -324,6 +357,9 @@ html[dir="rtl"] .contact-list dd[dir="ltr"] { text-align: right; }
   .brand img { height: 28px; }
   .hero { padding-block: 48px 64px; }
   .hero-ctas .btn { flex: 1 1 100%; }
+  .menu-sec.section { padding-block: 0; }
+  .menu-offer { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .menu-phones img { border-width: 4px; border-radius: 20px; }
   .section { padding-block: 72px; }
   .svc-tab { padding: 18px 20px; }
   .svc-panels { padding: 20px; }
@@ -349,5 +385,5 @@ html[dir="rtl"] .contact-list dd[dir="ltr"] { text-align: right; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .half-up, .svc-panel { animation: none; }
-  .btn, .wa-float, .faq summary::after, .svc-tab, .about-mark .h-right { transition: none; }
+  .btn, .menu-phones img, .wa-float, .faq summary::after, .svc-tab, .about-mark .h-right { transition: none; }
 }

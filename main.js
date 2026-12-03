@@ -55,6 +55,9 @@ function setLang(next) {
 })();
 document.getElementById('langToggle').addEventListener('click', () => setLang(lang() === 'ar' ? 'en' : 'ar'));
 
+/* ---------- offers that end on a date ---------- */
+document.querySelectorAll('[data-until]').forEach((el) => { if (Date.now() >= Date.parse(el.dataset.until)) el.hidden = true; });
+
 /* ---------- mobile menu ---------- */
 const nav = document.getElementById('nav');
 const menuToggle = document.getElementById('menuToggle');
