@@ -324,6 +324,22 @@ html[dir="rtl"] .contact-list dd[dir="ltr"] { text-align: right; }
 .wa-float:hover { transform: translateY(-2px); }
 
 /* ---- responsive ---- */
+/* ---- customer words ---- */
+.said { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.said-quote, .said blockquote { margin: 0; }
+.said-big { font: 800 clamp(31px, 4.3vw, 54px)/1.62 var(--font-display); text-wrap: balance; }
+html[lang="en"] .said-big { line-height: 1.22; }
+.said-big mark { display: inline-block; white-space: nowrap; background: var(--volt); color: inherit; line-height: 1.22; padding: 0 .14em .16em; border-radius: .16em; }
+.said-more { margin-block-start: 20px; max-width: 34em; color: var(--slate-600); font-size: 18px; }
+.said figcaption { display: flex; align-items: center; gap: 16px; margin-block-start: 32px; color: var(--slate-600); line-height: 1.6; }
+.said figcaption img { width: 76px; height: auto; flex: none; }
+.said figcaption b { display: block; color: var(--ink); font-size: 18px; }
+.said-work { display: block; overflow: hidden; border-radius: var(--radius); background: var(--ink); color: var(--white); text-decoration: none; box-shadow: 0 24px 50px rgba(14,16,32,.16); transition: transform .25s cubic-bezier(.2, .9, .2, 1); }
+.said-work:hover { transform: translateY(-6px); }
+.said-work img { width: 100%; height: auto; }
+.said-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 18px 22px; font-size: 15px; }
+.said-bar > span { color: var(--slate-200); font-family: var(--font-text-en); }
+
 @media (max-width: 1180px) {
   .header-row { gap: 12px; }
   .nav { gap: 0; }
@@ -334,8 +350,9 @@ html[dir="rtl"] .contact-list dd[dir="ltr"] { text-align: right; }
   .nav:not(.open) { display: none; }
   .nav a { padding: 14px 8px; border-radius: 10px; font-size: 17px; }
   .menu-toggle { display: inline-flex; }
-  .hero-grid, .about, .faq-wrap, .contact, .svc, .menu-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .about, .faq-wrap, .contact, .svc, .menu-grid, .said { grid-template-columns: minmax(0, 1fr); }
   .menu-grid { gap: 0; }
+  .said { gap: 40px; }
   .menu-copy { padding-block: 72px 24px; }
   .menu-phones { min-height: 0; aspect-ratio: 1 / .86; max-width: 640px; width: 100%; margin-inline: auto; }
   .menu-phones img:nth-child(1) { top: 28%; }
@@ -385,5 +402,5 @@ html[dir="rtl"] .contact-list dd[dir="ltr"] { text-align: right; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .half-up, .svc-panel { animation: none; }
-  .btn, .menu-phones img, .wa-float, .faq summary::after, .svc-tab, .about-mark .h-right { transition: none; }
+  .btn, .menu-phones img, .said-work, .wa-float, .faq summary::after, .svc-tab, .about-mark .h-right { transition: none; }
 }
