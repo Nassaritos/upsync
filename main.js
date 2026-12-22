@@ -8,8 +8,8 @@ const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const TEXT = {
-  ar: { title: 'Upsync | مواقع إلكترونية وأنظمة إدارة وداشبورد', toggle: 'EN', toggleLabel: 'Switch to English' },
-  en: { title: 'Upsync | Websites, management systems and dashboards', toggle: 'ع', toggleLabel: 'التحويل للعربي' },
+  ar: { title: 'Upsync | مواقع إلكترونية وبيع أونلاين وأنظمة إدارة وداشبورد', toggle: 'EN', toggleLabel: 'Switch to English' },
+  en: { title: 'Upsync | Websites, e-commerce, management systems and dashboards', toggle: 'ع', toggleLabel: 'التحويل للعربي' },
 };
 
 const lang = () => (root.lang === 'en' ? 'en' : 'ar');
@@ -19,7 +19,8 @@ const messengerLink = () => `https://m.me/${FACEBOOK_PAGE}`;
 function updateMessageLinks() {
   if (!FACEBOOK_PAGE) return; // until the page is set, buttons scroll to the contact section
   document.querySelectorAll('.js-msg').forEach((a) => {
-    a.href = messengerLink();
+    // data-text: the word that is already typed for the visitor when Messenger opens
+    a.href = messengerLink() + (a.dataset.text ? `?text=${encodeURIComponent(a.dataset.text)}` : '');
     a.target = '_blank';
     a.rel = 'noopener';
   });
@@ -111,6 +112,66 @@ tabs.forEach((tab, i) => {
     selectTab(tabs[n], true);
   });
 });
+
+/* ---------- live shop: the small dashboard controls the product page, and orders come back to it ---------- */
+const live = document.getElementById('shopLive');
+if (live) {
+  const $ = (id) => document.getElementById(id);
+  const two = (ar, en) => `<span class="ar">${ar}</span><span class="en">${en}</span>`;
+  const num = (n) => n.toLocaleString('en-US');
+  const egp = (n) => `${num(n)} <small>${two('جنيه', 'EGP')}</small>`;
+  const items = [
+    { ar: 'حذاء جلد', en: 'Leather shoe', img: 'assets/shop-shoe.webp', bg: '#F0D4D3', price: 1300, stock: 4, sale: false, on: true },
+    { ar: 'جاكيت باركا', en: 'Parka jacket', img: 'assets/shop-parka.webp', bg: '#DCDFD3', price: 2450, stock: 9, sale: true, on: true },
+    { ar: 'طقم حقيبتين', en: 'Set of two bags', img: 'assets/shop-bag.webp', bg: '#D6E2D8', price: 1500, stock: 6, sale: false, on: true },
+  ];
+  let at = 0, no = 1041;
+  const now = (p) => (p.sale ? Math.round(p.price * 0.8) : p.price);
+  const put = (el, html) => { // changed parts of the page flash once
+    if (el.dataset.v === html) return;
+    const first = el.dataset.v === undefined;
+    el.dataset.v = html; el.innerHTML = html;
+    if (!first && !reduceMotion && html) el.animate([{ background: '#D7FF3F' }, { background: 'transparent' }], { duration: 900 });
+  };
+  const draw = () => {
+    const p = items[at], open = p.on && p.stock > 0;
+    live.querySelectorAll('[data-p]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.p === at)));
+    $('sdPrice').innerHTML = egp(p.price); $('sdStock').textContent = p.stock;
+    live.querySelector('[data-do="sale"]').setAttribute('aria-checked', String(p.sale));
+    live.querySelector('[data-do="on"]').setAttribute('aria-checked', String(p.on));
+    if (!$('spImg').src.endsWith(p.img)) $('spImg').src = p.img;
+    live.style.setProperty('--shop-bg', p.bg);
+    live.classList.toggle('is-off', !p.on);
+    $('spOff').hidden = !p.sale;
+    $('spName').innerHTML = two(p.ar, p.en);
+    put($('spPrice'), egp(now(p))); put($('spWas'), p.sale ? num(p.price) : '');
+    put($('spStock'), !p.on ? two('المنتج مخفي عن العملاء', 'Hidden from customers') : p.stock === 0 ? two('نفدت الكمية', 'Sold out') : p.stock === 1 ? two('آخر قطعة', 'Last one') : p.stock < 6 ? two(`متبقي ${p.stock === 2 ? 'قطعتين' : p.stock + ' قطع'} فقط`, `Only ${p.stock} left`) : two('متوفر', 'In stock'));
+    $('spStock').classList.toggle('low', p.on && p.stock < 6);
+    $('spBuy').innerHTML = p.on && !p.stock ? two('غير متوفر', 'Unavailable') : two('اطلب الآن', 'Order now');
+    $('spBuy').disabled = !open;
+  };
+  const act = {
+    'price+': (p) => { p.price = Math.min(9950, p.price + 50); }, 'price-': (p) => { p.price = Math.max(50, p.price - 50); },
+    'stock+': (p) => { p.stock = Math.min(99, p.stock + 1); }, 'stock-': (p) => { p.stock = Math.max(0, p.stock - 1); },
+    sale: (p) => { p.sale = !p.sale; }, on: (p) => { p.on = !p.on; },
+  };
+  live.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.p) at = +b.dataset.p;
+    else if (b.dataset.do) act[b.dataset.do](items[at]);
+    else if (b.id === 'spBuy') {
+      const p = items[at], li = document.createElement('li');
+      p.stock -= 1;
+      li.innerHTML = `<b dir="ltr">#${++no}</b><span>${two(p.ar, p.en)}</span><span>${egp(now(p))}</span><em>${two('جديد', 'New')}</em>`;
+      $('sdEmpty').hidden = true;
+      $('sdOrders').prepend(li);
+      while ($('sdOrders').children.length > 3) $('sdOrders').lastChild.remove();
+    } else return;
+    draw();
+  });
+  draw();
+}
 
 /* ---------- before / after slider ---------- */
 const ba = document.getElementById('ba');
